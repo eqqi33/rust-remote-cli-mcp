@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Rust Host (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Stage Windows binary
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-release | Out-Null
+          Copy-Item target/release/rust-remote-desktop-cli.exe dist-release/rust-remote-desktop-cli-windows-x64.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-binary
+          path: dist-release/rust-remote-desktop-cli-windows-x64.exe
+
+  build-android:
+    name: Build Android 2FA APK (arm64-v8a)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Run Android JVM unit tests & release APK build
+        working-directory: android
+        run: |
+          gradle testDebugUnitTest
+          gradle assembleRelease
+      - name: Stage Android APK
+        run: |
+          mkdir -p dist-release
+          cp android/app/build/outputs/apk/release/app-release.apk dist-release/RustRemoteDesktop-android-arm64.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: dist-release/RustRemoteDesktop-android-arm64.apk
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-android]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Generate SHA-256 checksums
+        working-directory: release-assets
+        run: sha256sum * > SHA256SUMS.txt
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/*

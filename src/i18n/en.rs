@@ -1,0 +1,25 @@
+use super::CliStrings;
+
+pub static EN: CliStrings = CliStrings {
+    totp_header: "2FA TOTP Setup",
+    totp_newly_created: "NEWLY CREATED",
+    totp_already_registered: "ALREADY REGISTERED",
+    totp_scan_hint: "Scan QR in Google Authenticator / Aegis / RustRemote Android:",
+    devices_empty: "No enrolled Android devices yet. Run `start --enroll` to pair a phone.",
+    device_revoked_prefix: "Device",
+    device_revoked_suffix: "has been revoked.",
+    device_not_found_prefix: "Device",
+    device_not_found_suffix: "was not found.",
+    config_header: "Security, Media & Language Settings (DPAPI Persisted)",
+    config_attempts: "attempts",
+    config_minutes: "minutes",
+    config_on: "ON",
+    config_off_locked: "OFF (locked)",
+    config_requires_stepup: "requires Step-Up 2FA",
+    config_language_label: "CLI Language",
+    start_vnc_or_totp: "or 6-digit TOTP",
+    start_2fa_active: "ACTIVE (DPAPI)",
+    start_2fa_off: "OFF",
+    start_enrollment_active: "ANDROID ENROLLMENT ACTIVE",
+    start_valid_secs: "Valid",
+};

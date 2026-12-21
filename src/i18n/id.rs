@@ -1,0 +1,25 @@
+use super::CliStrings;
+
+pub static ID: CliStrings = CliStrings {
+    totp_header: "Pengaturan 2FA TOTP",
+    totp_newly_created: "BARU DIBUAT",
+    totp_already_registered: "SUDAH TERDAFTAR",
+    totp_scan_hint: "Scan QR di Google Authenticator / Aegis / RustRemote Android:",
+    devices_empty: "Belum ada perangkat Android terdaftar. Jalankan `start --enroll` untuk mendaftarkan HP.",
+    device_revoked_prefix: "Perangkat",
+    device_revoked_suffix: "berhasil dicabut (revoked).",
+    device_not_found_prefix: "Perangkat",
+    device_not_found_suffix: "tidak ditemukan.",
+    config_header: "Pengaturan Keamanan, Media & Bahasa (DPAPI Persisted)",
+    config_attempts: "percobaan",
+    config_minutes: "menit",
+    config_on: "ON",
+    config_off_locked: "OFF (terkunci)",
+    config_requires_stepup: "wajib Step-Up 2FA",
+    config_language_label: "Bahasa CLI",
+    start_vnc_or_totp: "atau 6-digit TOTP",
+    start_2fa_active: "AKTIF (DPAPI)",
+    start_2fa_off: "OFF",
+    start_enrollment_active: "ANDROID ENROLLMENT AKTIF",
+    start_valid_secs: "Berlaku",
+};
